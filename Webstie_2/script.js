@@ -262,7 +262,7 @@
 
       // Delegated on document so it also covers dropdown chapters/images added later
       document.addEventListener('click', (e) => {
-        const img = e.target.closest('.tl-drop img');
+        const img = e.target.closest('.tl-drop img, .tab-panel img');
         if (img) openLightbox(img.src, img.alt);
       });
 
