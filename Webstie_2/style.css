@@ -286,6 +286,35 @@ a:hover{
   border:1px solid var(--border);
 }
 
+/* Top-right container for the dynamic GIS layer legends */
+.legend-choropleth{
+  top:12px;
+  right:12px;
+  max-width:240px;
+  max-height:calc(100% - 24px);
+  overflow-y:auto;
+}
+
+.legend-choropleth:empty{
+  display:none;
+}
+
+.choropleth-legend-item + .choropleth-legend-item{
+  margin-top:.6rem;
+  padding-top:.6rem;
+  border-top:1px solid var(--border);
+}
+
+.choropleth-legend-item h4{
+  margin:0 0 .35rem;
+  font-size:.85rem;
+  color:var(--text);
+}
+
+.choropleth-legend-item .legend-row{
+  font-size:.8rem;
+}
+
 
 
 
@@ -352,6 +381,17 @@ a:hover{
 .mapboxgl-popup-content strong{color:var(--accent)}
 .mapboxgl-popup-content strong.popup-title{font-size:1.2em}
 .mapboxgl-popup-tip{border-top-color:var(--card)}
+
+/* The close (X) button is a sibling of .mapboxgl-popup-content, not a descendant,
+   so it doesn't inherit --text and defaults to the browser's black button color. */
+.mapboxgl-popup-close-button{
+  color:#ffffff;
+  font-size:1.1rem;
+}
+.mapboxgl-popup-close-button:hover{
+  color:#ffffff;
+  background:rgba(255,255,255,0.12);
+}
 
 /* ===== Landing Modal ===== */
 .modal-overlay{

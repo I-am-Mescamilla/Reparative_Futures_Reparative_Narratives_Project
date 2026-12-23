@@ -75,14 +75,30 @@
     let pinnedFeature = null;
     let pinnedLngLat = null;
 
-    schoolPopup.on('close', () => {
+    function unpinSchoolPopup(){
       pinnedFeature = null;
       pinnedLngLat = null;
-    });
+    }
+
+    // Track whether we've already bound our own click handler to the popup's close (X)
+    // button. We deliberately do NOT use the Popup's generic 'close' event for this —
+    // that event also fires on our own programmatic remove()/re-addTo() calls (e.g. while
+    // the hover preview keeps refreshing), which would unpin the popup far too eagerly.
+    // Binding directly to the close-button element only reacts to an actual user click.
+    let closeButtonBound = false;
 
     function showSchoolPopup(feature, lngLat){
       const html = buildSchoolClickPopupHTML(feature);
       schoolPopup.setLngLat(lngLat).setHTML(html).addTo(map);
+
+      if (!closeButtonBound) {
+        const el = schoolPopup.getElement();
+        const btn = el && el.querySelector('.mapboxgl-popup-close-button');
+        if (btn) {
+          btn.addEventListener('click', unpinSchoolPopup);
+          closeButtonBound = true;
+        }
+      }
     }
 
     const yearSlider = document.getElementById('pie-year');
@@ -125,8 +141,13 @@
       btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
     });
 
-    // Restore previous tab (defaults to the landscape tab)
-    setActiveTab(localStorage.getItem('activeTab') || 'landscape');
+    // Restore previous tab (defaults to the landscape tab). Validate the stored value
+    // against the tabs that actually exist — a stale name from a since-removed tab
+    // (e.g. an old "dashboard" tab) would otherwise match no button or panel at all,
+    // leaving every panel hidden until the user manually clicks a tab.
+    const validTabNames = Array.from(tabButtons).map(btn => btn.dataset.tab);
+    const storedTab = localStorage.getItem('activeTab');
+    setActiveTab(validTabNames.includes(storedTab) ? storedTab : 'landscape');
 
     map.on('load', () => {
       map.resize();
@@ -182,6 +203,7 @@
       });
 
       // After adding layers, we build toggles + hover popups
+      buildChoroplethLegends(C.styleLayers || [], 'choropleth-legends');
       buildLayerToggles(map, C.extraLayers || [], 'layer-toggles');
       buildLayerToggles(map, C.styleLayers || [], 'style-layer-toggles', { idPrefix: 'toggle-style', requireExisting: true });
       enableHoverPopups(map, [...(C.extraLayers||[]), ...(C.styleLayers||[])]);
@@ -340,6 +362,8 @@
 
         const vis = map.getLayoutProperty(L.id, 'visibility') || 'visible';
         const checked = vis !== 'none';
+        const legendEl = document.getElementById(`legend-${L.id}`);
+        if (legendEl) legendEl.hidden = !checked;
 
         const id = `${idPrefix}-${L.id}`;
         const label = document.createElement('label');
@@ -352,6 +376,7 @@
 
         input.addEventListener('change', () => {
           map.setLayoutProperty(L.id, 'visibility', input.checked ? 'visible' : 'none');
+          if (legendEl) legendEl.hidden = !input.checked;
         });
 
         const span = document.createElement('span');
@@ -360,6 +385,41 @@
         label.appendChild(input);
         label.appendChild(span);
         wrap.appendChild(label);
+      });
+    }
+
+    // --- Dynamic choropleth legends, shown/hidden alongside their layer's checkbox ---
+    function buildChoroplethLegends(layers, containerId){
+      const wrap = document.getElementById(containerId);
+      if (!wrap) return;
+      wrap.innerHTML = '';
+
+      layers.forEach(L => {
+        if (!L.legend || !L.legend.length) return;
+
+        const item = document.createElement('div');
+        item.className = 'choropleth-legend-item';
+        item.id = `legend-${L.id}`;
+        item.hidden = true;
+
+        const h4 = document.createElement('h4');
+        h4.textContent = L.label || L.id;
+        item.appendChild(h4);
+
+        L.legend.forEach(bin => {
+          const row = document.createElement('div');
+          row.className = 'legend-row';
+
+          const swatch = document.createElement('span');
+          swatch.className = 'legend-swatch';
+          swatch.style.background = bin.color;
+
+          row.appendChild(swatch);
+          row.appendChild(document.createTextNode(bin.range));
+          item.appendChild(row);
+        });
+
+        wrap.appendChild(item);
       });
     }
 
