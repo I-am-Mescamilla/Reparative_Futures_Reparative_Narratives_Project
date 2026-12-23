@@ -130,110 +130,22 @@
       <img id="lightbox-image" src="" alt="">
     </div>
 
-    <!-- ===== Left panel: JPS Landscape / Dashboard / Causes and Effects / Futures tabs ===== -->
+    <!-- ===== Left panel: JPS Landscape / Timeline / Analysis / Futures / About Us tabs ===== -->
     <div class="panel">
       <div class="tabs" role="tablist" aria-label="Panel sections">
-        <button type="button" class="tab-btn active" id="tab-dashboard"    data-tab="dashboard"
-                role="tab" aria-selected="true" aria-controls="panel-dashboard">JPS Dashboard</button>
-        <button type="button" class="tab-btn" id="tab-landscape" data-tab="landscape"
-                role="tab" aria-selected="false" aria-controls="panel-landscape">JPS Landscape</button>
+        <button type="button" class="tab-btn active" id="tab-landscape" data-tab="landscape"
+                role="tab" aria-selected="true" aria-controls="panel-landscape">JPS Landscape</button>
         <button type="button" class="tab-btn" id="tab-timeline" data-tab="timeline"
-                role="tab" aria-selected="false" aria-controls="panel-timeline">JPS Timeline</button>        
+                role="tab" aria-selected="false" aria-controls="panel-timeline">JPS Timeline</button>
         <button type="button" class="tab-btn" id="tab-analysis" data-tab="analysis"
                 role="tab" aria-selected="false" aria-controls="panel-analysis">JPS Analysis</button>
         <button type="button" class="tab-btn" id="tab-futures" data-tab="futures"
                 role="tab" aria-selected="false" aria-controls="panel-futures">JPS Futures</button>
+        <button type="button" class="tab-btn" id="tab-about" data-tab="about"
+                role="tab" aria-selected="false" aria-controls="panel-about">About Us</button>
       </div>
 
       <div class="panel-scroll">
-
-      <!-- ===== JPS Dashboard tab: selected school, layer toggles, charts ===== -->
-      <section class="tab-panel" id="panel-dashboard" data-tab-panel="dashboard" hidden
-               role="tabpanel" aria-labelledby="tab-dashboard">
-        <div class="card" id="selected-school">
-          <h3>Selected School</h3>
-          <div class="select-hint">No school selected. Click a point or polygon on the map.</div>
-
-          <div class="row" style="margin-top:.5rem;display:none" id="meta-row">
-            <span class="badge"><strong id="meta-level">—</strong></span>
-            <span class="badge dot" id="meta-status">Condition: —</span>
-            <span class="badge" id="meta-type">Type: —</span>
-          </div>
-
-          <div class="grid-2" style="margin-top:.75rem;display:none" id="kpi-row">
-            <div class="kpi">
-              <div class="label">Year Built</div>
-              <div class="value" id="kpi-year-built">—</div>
-            </div>
-            <div class="kpi">
-              <div class="label">Gross Floor Area</div>
-              <div class="value" id="kpi-floor-area">—</div>
-            </div>
-            <div class="kpi">
-              <div class="label">Neighborhood</div>
-              <div class="value" id="kpi-neighborhood">—</div>
-            </div>
-            <div class="kpi">
-              <div class="label">Annual Carrying Cost</div>
-              <div class="value" id="kpi-carrying-cost">—</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Map Layers</h3>
-          <div id="layer-toggles" class="layer-toggles muted">
-            <!-- checkboxes will be injected by script.js -->
-          </div>
-          <div id="style-layer-toggles" class="layer-toggles muted">
-            <!-- checkboxes will be injected by script.js -->
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Enrollment by Year</h3>
-          <canvas id="bar-demo" aria-label="Enrollment by Year"></canvas>
-        </div>
-
-        <div class="card">
-          <h3>Graduation vs Dropout Rates <br> (High School Only)</h3>
-        
-          <canvas
-            id="pie-demo"
-            aria-label="Graduation vs Dropout pie chart"
-          ></canvas>
-        
-          <!-- Year slider -->
-          <div style="margin-top:.75rem">
-            <div class="row" style="justify-content:space-between; align-items:center">
-              <span class="muted">Year</span>
-              <span class="pill" id="pie-year-label">2014</span>
-            </div>
-        
-            <input
-              id="pie-year"
-              type="range"
-              min="2014"
-              max="2025"
-              step="1"
-              value="2014"
-              aria-label="Select year for graduation vs dropout data"
-              style="width:100%; margin-top:.5rem;"
-            />
-          </div>
-        </div>
-
-        
-
-        <div class="card">
-          <h3>Notes</h3>
-          <p class="muted" id="notes">—</p>
-        </div>
-
-        <div class="card">
-          <button class="btn" id="clear">Clear selection</button>
-        </div>
-      </section>
 
       <!-- ===== JPS Landscape tab: Project Story ===== -->
       <section class="tab-panel" id="panel-landscape" data-tab-panel="landscape"
@@ -2049,7 +1961,7 @@
                   </td>
                   <td style="vertical-align: top; border: 2px solid var(--border);">
                     2015
-                  </th>
+                  </td>
                 </tr>
                 <tr>
                   <th style="vertical-align: top; border: 2px solid var(--border);" scope="row">
@@ -2060,7 +1972,7 @@
                   </td>
                   <td style="vertical-align: top; border: 2px solid var(--border);">
                     2015
-                  </th>
+                  </td>
                 </tr>
                 <tr>
                   <th style="vertical-align: top; border: 2px solid var(--border);" scope="row">
@@ -2071,7 +1983,7 @@
                   </td>
                   <td style="vertical-align: top; border: 2px solid var(--border);">
                     2016
-                  </th>
+                  </td>
                 </tr>
                 <tr>
                   <th style="vertical-align: top; border: 2px solid var(--border);" scope="row">
@@ -2082,7 +1994,7 @@
                   </td>
                   <td style="vertical-align: top; border: 2px solid var(--border);">
                     2018
-                  </th>
+                  </td>
                 </tr>
                 <tr>
                   <th style="vertical-align: top; border: 2px solid var(--border);" scope="row">
@@ -2093,7 +2005,7 @@
                   </td>
                   <td style="vertical-align: top; border: 2px solid var(--border);">
                     2019
-                  </th>
+                  </td>
                 </tr>
                 <tr>
                   <th style="vertical-align: top; border: 2px solid var(--border);" scope="row">
@@ -2104,7 +2016,7 @@
                   </td>
                   <td style="vertical-align: top; border: 2px solid var(--border);">
                     2022
-                  </th>
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -2685,10 +2597,41 @@
         <!-- ===PLACE HOLDER FOR BUTTON TO SURVEY-->
         <div class="modal-actions">
           <a class="btn" id="framing-survey" href="https://your-survey-url-here" target="_blank" rel="noopener">Share your vision!</a>
-        </div> 
-        
-        
+        </div>
 
+
+
+      </section>
+
+      <!-- ===== About Us tab: research team, placeholders pending real bios ===== -->
+      <section class="tab-panel" id="panel-about" data-tab-panel="about" hidden
+               role="tabpanel" aria-labelledby="tab-about">
+        <h1 style="margin:0 0 1rem 0;">About Us</h1>
+
+        <div class="card">
+          <h3>NAME OF RESEARCHER</h3>
+          <p class="muted">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
+
+        <div class="card">
+          <h3>NAME OF RESEARCHER</h3>
+          <p class="muted">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
+
+        <div class="card">
+          <h3>NAME OF RESEARCHER</h3>
+          <p class="muted">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
+
+        <div class="card">
+          <h3>NAME OF RESEARCHER</h3>
+          <p class="muted">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
+
+        <div class="card">
+          <h3>NAME OF RESEARCHER</h3>
+          <p class="muted">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
       </section>
 
       </div>
@@ -2724,10 +2667,99 @@
           <span class="legend-swatch" style="background:#000000;"></span>
           Innactive School
         </div>
-    
+
       </div>
-    
+
     </div>
+
+    <!-- ===== Right column: JPS Dashboard — always visible, not a tab ===== -->
+    <aside class="dashboard-col">
+      <div class="dashboard-scroll">
+
+        <div class="card" id="selected-school">
+          <h3>Selected School</h3>
+          <div class="select-hint">No school selected. Click a point or polygon on the map.</div>
+
+          <div class="row" style="margin-top:.5rem;display:none" id="meta-row">
+            <span class="badge"><strong id="meta-level">—</strong></span>
+            <span class="badge dot" id="meta-status">Condition: —</span>
+            <span class="badge" id="meta-type">Type: —</span>
+          </div>
+
+          <div class="grid-2" style="margin-top:.75rem;display:none" id="kpi-row">
+            <div class="kpi">
+              <div class="label">Year Built</div>
+              <div class="value" id="kpi-year-built">—</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Gross Floor Area</div>
+              <div class="value" id="kpi-floor-area">—</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Neighborhood</div>
+              <div class="value" id="kpi-neighborhood">—</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Annual Carrying Cost</div>
+              <div class="value" id="kpi-carrying-cost">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Map Layers</h3>
+          <div id="layer-toggles" class="layer-toggles muted">
+            <!-- checkboxes will be injected by script.js -->
+          </div>
+          <div id="style-layer-toggles" class="layer-toggles muted">
+            <!-- checkboxes will be injected by script.js -->
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Enrollment by Year</h3>
+          <canvas id="bar-demo" aria-label="Enrollment by Year"></canvas>
+        </div>
+
+        <div class="card">
+          <h3>Graduation vs Dropout Rates <br> (High School Only)</h3>
+
+          <canvas
+            id="pie-demo"
+            aria-label="Graduation vs Dropout pie chart"
+          ></canvas>
+
+          <!-- Year slider -->
+          <div style="margin-top:.75rem">
+            <div class="row" style="justify-content:space-between; align-items:center">
+              <span class="muted">Year</span>
+              <span class="pill" id="pie-year-label">2014</span>
+            </div>
+
+            <input
+              id="pie-year"
+              type="range"
+              min="2014"
+              max="2025"
+              step="1"
+              value="2014"
+              aria-label="Select year for graduation vs dropout data"
+              style="width:100%; margin-top:.5rem;"
+            />
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Notes</h3>
+          <p class="muted" id="notes">—</p>
+        </div>
+
+        <div class="card">
+          <button class="btn" id="clear">Clear selection</button>
+        </div>
+
+      </div>
+    </aside>
 
 
   </div>
