@@ -34,32 +34,36 @@ window.APP_CONFIG = {
       label: 'Jackson City Limits',         // used in the dashboard toggle
       hoverProps: [], // used in hover popup
       enableHover: false,
+      group: 'demarcations',
     }
   ],
 
   // Layers that are ALREADY in the style
   styleLayers: [
-    { 
+    {
       id: 'road-primary',
       label: 'Primary Roads',
-      enableHover: false
+      enableHover: false,
+      group: 'demarcations',
     },
-  
+
     {
       id: 'j-ms-wards',
       label: 'City Wards',
       enableHover: true,
+      group: 'demarcations',
       hoverProps: [
         { key: 'POPULATION', label: 'Population' },
         { key: 'MEMBER',     label: 'Representative' },
         { key: 'MEMBER_em',  label: 'Email' }
       ]
     },
-  
+
     {
       id: 'EDU_12th',
       label: 'Educational Attainment - 12th',
       enableHover: true,
+      group: 'education',
       hoverProps: [
         { key: 'EDU_12th', label: 'Population Percentage' }
       ],
@@ -75,6 +79,7 @@ window.APP_CONFIG = {
       id: 'EDU_HS',
       label: 'Educational Attainment - Highschool Diploma',
       enableHover: true,
+      group: 'education',
       hoverProps: [
         { key: 'EDU_HighSc', label: 'Population Percentage' }
       ],
@@ -90,6 +95,7 @@ window.APP_CONFIG = {
       id: 'EDU_Bach',
       label: 'Educational Attainment - Bachelor and beyond',
       enableHover: true,
+      group: 'education',
       hoverProps: [
         { key: 'EDU_Bach+', label: 'Population Percentage' }
       ],
@@ -105,6 +111,7 @@ window.APP_CONFIG = {
       id: 'POP_TotNet',
       label: 'Population - Total',
       enableHover: true,
+      group: 'population',
       hoverProps: [
         { key: 'POP_TotNet', label: 'Total Population' }
       ],
@@ -120,6 +127,7 @@ window.APP_CONFIG = {
       id: 'POP_Dens',
       label: 'Population - Density',
       enableHover: true,
+      group: 'population',
       hoverProps: [
         { key: 'POP_Dens', label: 'People per squared kilometer' }
       ],
@@ -135,6 +143,7 @@ window.APP_CONFIG = {
       id: 'POP_PovPer',
       label: 'Population - Poverty',
       enableHover: true,
+      group: 'population',
       hoverProps: [
         { key: 'POP_PovPer', label: 'Population Percentage' }
       ],
@@ -150,6 +159,7 @@ window.APP_CONFIG = {
       id: 'POP_-5yrs',
       label: 'Population - Under 5 years old',
       enableHover: true,
+      group: 'population',
       hoverProps: [
         { key: 'POP_-5yrs', label: 'Total Population' }
       ],
@@ -165,6 +175,7 @@ window.APP_CONFIG = {
       id: 'POP_5-18yr',
       label: 'Population - 5 to 17 yers old',
       enableHover: true,
+      group: 'population',
       hoverProps: [
         { key: 'POP_5-18yr', label: 'Total Population' }
       ],
@@ -180,6 +191,7 @@ window.APP_CONFIG = {
       id: 'POP_Unempl',
       label: 'Population - Unemployment',
       enableHover: true,
+      group: 'population',
       hoverProps: [
         { key: 'POP_Unempl', label: 'Population Percentage' }
       ],
@@ -195,6 +207,7 @@ window.APP_CONFIG = {
       id: 'HH_ChldPov',
       label: 'Households - With children under poverty',
       enableHover: true,
+      group: 'households',
       hoverProps: [
         { key: 'HH_ChldPov', label: 'Households Percentage' }
       ],
@@ -210,6 +223,7 @@ window.APP_CONFIG = {
       id: 'HH_MedInco',
       label: 'Households - Median Income',
       enableHover: true,
+      group: 'households',
       hoverProps: [
         { key: 'HH_MedInco', label: 'USD per year' }
       ],
@@ -225,6 +239,7 @@ window.APP_CONFIG = {
       id: 'HH_Vacancy',
       label: 'Households - Vacancy',
       enableHover: true,
+      group: 'households',
       hoverProps: [
         { key: 'HH_Vacancy', label: 'Households Percentage' }
       ],
@@ -240,6 +255,7 @@ window.APP_CONFIG = {
       id: 'HH_Total',
       label: 'Households - Total',
       enableHover: true,
+      group: 'households',
       hoverProps: [
         { key: 'HH_Total', label: 'Total Households' }
       ],
@@ -255,6 +271,7 @@ window.APP_CONFIG = {
       id: 'HH_CoHabP',
       label: 'Households - Co-habitation type with children',
       enableHover: true,
+      group: 'households',
       hoverProps: [
         { key: 'HH_CoHabP', label: 'Households Percentage' }
       ],
@@ -270,6 +287,7 @@ window.APP_CONFIG = {
       id: 'HH_MarrPer',
       label: 'Households - Married type with children',
       enableHover: true,
+      group: 'households',
       hoverProps: [
         { key: 'HH_MarrPer', label: 'Households Percentage' }
       ],
@@ -285,6 +303,7 @@ window.APP_CONFIG = {
       id: 'HH_FemPer',
       label: 'Households - Female type with children',
       enableHover: true,
+      group: 'households',
       hoverProps: [
         { key: 'HH_FemPer', label: 'Households Percentage' }
       ],
@@ -300,6 +319,7 @@ window.APP_CONFIG = {
       id: 'HH_MalPer',
       label: 'Households - Male type with children',
       enableHover: true,
+      group: 'households',
       hoverProps: [
         { key: 'HH_MalPer', label: 'Households Percentage' }
       ],

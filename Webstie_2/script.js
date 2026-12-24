@@ -203,10 +203,20 @@
       });
 
       // After adding layers, we build toggles + hover popups
-      buildChoroplethLegends(C.styleLayers || [], 'choropleth-legends');
-      buildLayerToggles(map, C.extraLayers || [], 'layer-toggles');
-      buildLayerToggles(map, C.styleLayers || [], 'style-layer-toggles', { idPrefix: 'toggle-style', requireExisting: true });
-      enableHoverPopups(map, [...(C.extraLayers||[]), ...(C.styleLayers||[])]);
+      const allLayers = [...(C.extraLayers || []), ...(C.styleLayers || [])];
+      buildChoroplethLegends(allLayers, 'choropleth-legends');
+
+      const LAYER_GROUPS = [
+        { key: 'demarcations', containerId: 'layer-toggles-demarcations' },
+        { key: 'education',    containerId: 'layer-toggles-education' },
+        { key: 'population',   containerId: 'layer-toggles-population' },
+        { key: 'households',   containerId: 'layer-toggles-households' },
+      ];
+      LAYER_GROUPS.forEach(g => {
+        buildLayerToggles(map, allLayers.filter(L => L.group === g.key), g.containerId, { requireExisting: true });
+      });
+
+      enableHoverPopups(map, allLayers);
 
       // --- Existing schools layer interactions ---
       const LAYER = C.schoolsLayerId;

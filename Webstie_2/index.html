@@ -2644,34 +2644,40 @@
         Tip: Shift+Drag to rotate • Scroll to zoom
       </div>
     
-      <!-- Static support legend -->
-      <div id="support_legend" class="legend legend-support">
-        <h4>School Types</h4>
-        <div class="legend-row">
-          <span class="legend-swatch" style="background:#e55757;"></span>
-          Elementary School
+      <!-- Bottom-left legend stack: School Types legend always on top, GIS legends stack below it -->
+      <div class="legend-stack">
+
+        <!-- Dynamic GIS layer legends (populated by script.js, shown/hidden with the Map Layers checkboxes) -->
+        <div id="choropleth-legends" class="legend legend-choropleth"></div>
+
+        <!-- Static support legend -->
+        <div id="support_legend" class="legend legend-support">
+          <h4>School Types</h4>
+          <div class="legend-row">
+            <span class="legend-swatch" style="background:#F28066;border-radius:50%"></span>
+            Elementary School
+          </div>
+          <div class="legend-row">
+            <span class="legend-swatch" style="background:#F6D77A;border-radius:50%"></span>
+            Middle School
+          </div>
+          <div class="legend-row">
+            <span class="legend-swatch" style="background:#6CC9DE;border-radius:50%"></span>
+            High School
+          </div>
+          <div class="legend-row">
+            <span class="legend-swatch" style="background:#9A78F0;border-radius:50%"></span>
+            Special School
+          </div>
+          <div class="legend-row">
+            <span class="legend-swatch" style="background:#1A1A1A;border:2px solid #e5e7eb;border-radius:50%"></span>
+            <span>Closed School<br><small>(ring color = type)</small></span>
+          </div>
+
         </div>
-        <div class="legend-row">
-          <span class="legend-swatch" style="background:#60dc87;"></span>
-          Middle School
-        </div>
-        <div class="legend-row">
-          <span class="legend-swatch" style="background:#c6f5ee;"></span>
-          High School
-        </div>
-        <div class="legend-row">
-          <span class="legend-swatch" style="background:#b17bea;"></span>
-          Special School
-        </div>
-        <div class="legend-row">
-          <span class="legend-swatch" style="background:#000000;"></span>
-          Innactive School
-        </div>
+
 
       </div>
-
-      <!-- Dynamic GIS layer legends (populated by script.js, shown/hidden with the Map Layers checkboxes) -->
-      <div id="choropleth-legends" class="legend legend-choropleth"></div>
 
     </div>
 
@@ -2711,11 +2717,33 @@
 
         <div class="card">
           <h3>Map Layers</h3>
-          <div id="layer-toggles" class="layer-toggles muted">
-            <!-- checkboxes will be injected by script.js -->
+
+          <div class="layer-group">
+            <h4>City Demarcations</h4>
+            <div id="layer-toggles-demarcations" class="layer-toggles muted">
+              <!-- checkboxes will be injected by script.js -->
+            </div>
           </div>
-          <div id="style-layer-toggles" class="layer-toggles muted">
-            <!-- checkboxes will be injected by script.js -->
+
+          <div class="layer-group">
+            <h4>Educational Attainment</h4>
+            <div id="layer-toggles-education" class="layer-toggles muted">
+              <!-- checkboxes will be injected by script.js -->
+            </div>
+          </div>
+
+          <div class="layer-group">
+            <h4>Population</h4>
+            <div id="layer-toggles-population" class="layer-toggles muted">
+              <!-- checkboxes will be injected by script.js -->
+            </div>
+          </div>
+
+          <div class="layer-group">
+            <h4>Households</h4>
+            <div id="layer-toggles-households" class="layer-toggles muted">
+              <!-- checkboxes will be injected by script.js -->
+            </div>
           </div>
         </div>
 

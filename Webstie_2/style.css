@@ -263,10 +263,26 @@ a:hover{
   left:12px;
 }
 
-/* Bottom-right support legend */
-.legend-support{
+/* Bottom-left legend stack: holds the School Types legend + the dynamic GIS legends, always together */
+.legend-stack{
+  position:absolute;
   bottom:35px;
   left:12px;
+  z-index:10;
+  display:flex;
+  flex-direction:column;
+  gap:.6rem;
+  max-width:240px;
+  max-height:calc(100% - 70px);
+  overflow-y:auto;
+}
+
+.legend-stack .legend{
+  position:static;
+  max-width:none;
+}
+
+.legend-stack .legend-support{
   max-width:220px;
 }
 
@@ -286,15 +302,7 @@ a:hover{
   border:1px solid var(--border);
 }
 
-/* Top-right container for the dynamic GIS layer legends */
-.legend-choropleth{
-  top:12px;
-  right:12px;
-  max-width:240px;
-  max-height:calc(100% - 24px);
-  overflow-y:auto;
-}
-
+/* GIS layer legends, stacked below the School Types legend in .legend-stack */
 .legend-choropleth:empty{
   display:none;
 }
@@ -362,6 +370,21 @@ a:hover{
 .layer-toggles{display:grid;gap:.35rem}
 .layer-toggles label{display:flex;align-items:center;gap:.5rem;cursor:pointer}
 .layer-toggles input{transform:translateY(1px)}
+
+/* Sub-cards inside the "Map Layers" card, grouping related layer toggles */
+.layer-group{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:.6rem .75rem;
+  margin-top:.6rem;
+}
+.layer-group:first-of-type{margin-top:0}
+.layer-group h4{
+  margin:0 0 .5rem;
+  font-size:.85rem;
+  color:var(--text);
+}
 
 /* ===== Mapbox popup styling ===== */
 .mapboxgl-popup{
