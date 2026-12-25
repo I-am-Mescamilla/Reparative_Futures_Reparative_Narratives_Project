@@ -41,6 +41,16 @@ window.APP_CONFIG = {
   // Layers that are ALREADY in the style
   styleLayers: [
     {
+      id: 'j-ms-neighborhoods',
+      label: 'Neighborhoods',
+      enableHover: true,
+      group: 'demarcations',
+      hoverProps: [
+        { key: 'NAME', label: 'Name' }
+      ]
+    },
+    
+    {
       id: 'road-primary',
       label: 'Primary Roads',
       enableHover: false,
@@ -56,6 +66,36 @@ window.APP_CONFIG = {
         { key: 'POPULATION', label: 'Population' },
         { key: 'MEMBER',     label: 'Representative' },
         { key: 'MEMBER_em',  label: 'Email' }
+      ]
+    },
+
+    {
+      id: 'j-ms-historiccity',
+      label: 'Historic City Limits',
+      enableHover: true,
+      group: 'demarcations',
+      hoverProps: [
+        { key: 'ADD_YR', label: 'Annexation Year' }
+      ]
+      ,
+      legend: [
+        { range: '1822', color: '#F8F8BA' },
+    { range: '1840', color: '#F9E58E' },
+    { range: '1874', color: '#FFD060' },
+    { range: '1903', color: '#FEBD55' },
+    { range: '1908', color: '#FFA646' },
+    { range: '1910', color: '#FF8E3E' },
+    { range: '1911', color: '#FF763D' },
+    { range: '1923', color: '#FA5F4D' },
+    { range: '1925', color: '#F04860' },
+    { range: '1928', color: '#E23774' },
+    { range: '1949', color: '#CE338A' },
+    { range: '1960', color: '#B8329D' },
+    { range: '1964', color: '#9F33AB' },
+    { range: '1971', color: '#833CB5' },
+    { range: '1976', color: '#6543B6' },
+    { range: '1997', color: '#4249AF' },
+    { range: 'Ater 1997', color: '#8A8A8A' }
       ]
     },
 
