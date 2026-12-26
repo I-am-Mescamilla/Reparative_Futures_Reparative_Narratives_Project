@@ -31,7 +31,7 @@ window.APP_CONFIG = {
         'line-opacity': 1,
       },
       layout: { visibility: 'visible' }, // start hidden for checkbox control
-      label: 'Jackson City Limits',         // used in the dashboard toggle
+      label: 'City Limits',         // used in the dashboard toggle
       hoverProps: [], // used in hover popup
       enableHover: false,
       group: 'demarcations',
@@ -40,6 +40,36 @@ window.APP_CONFIG = {
 
   // Layers that are ALREADY in the style
   styleLayers: [
+    {
+      id: 'j-ms-historiccity',
+      label: 'Historic City Limits',
+      enableHover: true,
+      group: 'demarcations',
+      hoverProps: [
+        { key: 'ADD_YR', label: 'Annexation Year' }
+      ]
+      ,
+      legend: [
+        { range: '1822', color: '#F8F8BA' },
+        { range: '1840', color: '#F9E58E' },
+        { range: '1874', color: '#FFD060' },
+        { range: '1903', color: '#FEBD55' },
+        { range: '1908', color: '#FFA646' },
+        { range: '1910', color: '#FF8E3E' },
+        { range: '1911', color: '#FF763D' },
+        { range: '1923', color: '#FA5F4D' },
+        { range: '1925', color: '#F04860' },
+        { range: '1928', color: '#E23774' },
+        { range: '1949', color: '#CE338A' },
+        { range: '1960', color: '#B8329D' },
+        { range: '1964', color: '#9F33AB' },
+        { range: '1971', color: '#833CB5' },
+        { range: '1976', color: '#6543B6' },
+        { range: '1997', color: '#4249AF' },
+        { range: 'Ater 1997', color: '#8A8A8A' }
+          ]
+    },
+    
     {
       id: 'j-ms-neighborhoods',
       label: 'Neighborhoods',
@@ -69,39 +99,11 @@ window.APP_CONFIG = {
       ]
     },
 
-    {
-      id: 'j-ms-historiccity',
-      label: 'Historic City Limits',
-      enableHover: true,
-      group: 'demarcations',
-      hoverProps: [
-        { key: 'ADD_YR', label: 'Annexation Year' }
-      ]
-      ,
-      legend: [
-        { range: '1822', color: '#F8F8BA' },
-    { range: '1840', color: '#F9E58E' },
-    { range: '1874', color: '#FFD060' },
-    { range: '1903', color: '#FEBD55' },
-    { range: '1908', color: '#FFA646' },
-    { range: '1910', color: '#FF8E3E' },
-    { range: '1911', color: '#FF763D' },
-    { range: '1923', color: '#FA5F4D' },
-    { range: '1925', color: '#F04860' },
-    { range: '1928', color: '#E23774' },
-    { range: '1949', color: '#CE338A' },
-    { range: '1960', color: '#B8329D' },
-    { range: '1964', color: '#9F33AB' },
-    { range: '1971', color: '#833CB5' },
-    { range: '1976', color: '#6543B6' },
-    { range: '1997', color: '#4249AF' },
-    { range: 'Ater 1997', color: '#8A8A8A' }
-      ]
-    },
+    
 
     {
       id: 'EDU_12th',
-      label: 'Educational Attainment - 12th',
+      label: '12th grade, no diploma',
       enableHover: true,
       group: 'education',
       hoverProps: [
@@ -117,7 +119,7 @@ window.APP_CONFIG = {
     },
     {
       id: 'EDU_HS',
-      label: 'Educational Attainment - Highschool Diploma',
+      label: 'Highschool diploma',
       enableHover: true,
       group: 'education',
       hoverProps: [
@@ -133,7 +135,7 @@ window.APP_CONFIG = {
     },
     {
       id: 'EDU_Bach',
-      label: 'Educational Attainment - Bachelor and beyond',
+      label: 'Bachelors and beyond',
       enableHover: true,
       group: 'education',
       hoverProps: [
@@ -149,7 +151,7 @@ window.APP_CONFIG = {
     },
     {
       id: 'POP_TotNet',
-      label: 'Population - Total',
+      label: 'Total - net',
       enableHover: true,
       group: 'population',
       hoverProps: [
@@ -165,7 +167,7 @@ window.APP_CONFIG = {
     },
     {
       id: 'POP_Dens',
-      label: 'Population - Density',
+      label: 'Density - persons/sqkm',
       enableHover: true,
       group: 'population',
       hoverProps: [
@@ -181,7 +183,7 @@ window.APP_CONFIG = {
     },
     {
       id: 'POP_PovPer',
-      label: 'Population - Poverty',
+      label: 'Poverty - percentage',
       enableHover: true,
       group: 'population',
       hoverProps: [
@@ -197,7 +199,7 @@ window.APP_CONFIG = {
     },
     {
       id: 'POP_-5yrs',
-      label: 'Population - Under 5 years old',
+      label: 'Under 5 years old - net',
       enableHover: true,
       group: 'population',
       hoverProps: [
@@ -213,7 +215,7 @@ window.APP_CONFIG = {
     },
     {
       id: 'POP_5-18yr',
-      label: 'Population - 5 to 17 yers old',
+      label: '5 to 17 yers old - net',
       enableHover: true,
       group: 'population',
       hoverProps: [
@@ -229,7 +231,7 @@ window.APP_CONFIG = {
     },
     {
       id: 'POP_Unempl',
-      label: 'Population - Unemployment',
+      label: 'Unemployment - percentage',
       enableHover: true,
       group: 'population',
       hoverProps: [
@@ -243,9 +245,26 @@ window.APP_CONFIG = {
         { range: '16.6% – 32.7%', color: '#7A0177' }
       ]
     },
+    
+    {
+      id: 'HH_Total',
+      label: 'Total - net',
+      enableHover: true,
+      group: 'households',
+      hoverProps: [
+        { key: 'HH_Total', label: 'Total Households' }
+      ],
+      legend: [
+        { range: '0 – 350', color: '#9AE2EF' },
+        { range: '350 – 500', color: '#77B8CA' },
+        { range: '500 – 700', color: '#65A5B8' },
+        { range: '700 – 1,000', color: '#5490A6' },
+        { range: '1,000 – 1,650', color: '#438098' }
+      ]
+    },
     {
       id: 'HH_ChldPov',
-      label: 'Households - With children under poverty',
+      label: 'With children under poverty - percentage',
       enableHover: true,
       group: 'households',
       hoverProps: [
@@ -261,7 +280,7 @@ window.APP_CONFIG = {
     },
     {
       id: 'HH_MedInco',
-      label: 'Households - Median Income',
+      label: 'Median Income - USD yearly',
       enableHover: true,
       group: 'households',
       hoverProps: [
@@ -277,7 +296,7 @@ window.APP_CONFIG = {
     },
     {
       id: 'HH_Vacancy',
-      label: 'Households - Vacancy',
+      label: 'Vacancy - percentage',
       enableHover: true,
       group: 'households',
       hoverProps: [
@@ -291,25 +310,10 @@ window.APP_CONFIG = {
         { range: '31.9% – 49.5%', color: '#A30000' }
       ]
     },
-    {
-      id: 'HH_Total',
-      label: 'Households - Total',
-      enableHover: true,
-      group: 'households',
-      hoverProps: [
-        { key: 'HH_Total', label: 'Total Households' }
-      ],
-      legend: [
-        { range: '0 – 350', color: '#9AE2EF' },
-        { range: '350 – 500', color: '#77B8CA' },
-        { range: '500 – 700', color: '#65A5B8' },
-        { range: '700 – 1,000', color: '#5490A6' },
-        { range: '1,000 – 1,650', color: '#438098' }
-      ]
-    },
+    
     {
       id: 'HH_CoHabP',
-      label: 'Households - Co-habitation type with children',
+      label: 'Co-habitation type with children - percentage',
       enableHover: true,
       group: 'households',
       hoverProps: [
@@ -325,7 +329,7 @@ window.APP_CONFIG = {
     },
     {
       id: 'HH_MarrPer',
-      label: 'Households - Married type with children',
+      label: 'Married type with children - percentage',
       enableHover: true,
       group: 'households',
       hoverProps: [
@@ -341,7 +345,7 @@ window.APP_CONFIG = {
     },
     {
       id: 'HH_FemPer',
-      label: 'Households - Female type with children',
+      label: 'Female type with children - percentage',
       enableHover: true,
       group: 'households',
       hoverProps: [
@@ -357,7 +361,7 @@ window.APP_CONFIG = {
     },
     {
       id: 'HH_MalPer',
-      label: 'Households - Male type with children',
+      label: 'Male type with children - percentage',
       enableHover: true,
       group: 'households',
       hoverProps: [

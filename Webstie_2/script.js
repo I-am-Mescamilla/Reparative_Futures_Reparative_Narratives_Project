@@ -80,25 +80,23 @@
       pinnedLngLat = null;
     }
 
-    // Track whether we've already bound our own click handler to the popup's close (X)
-    // button. We deliberately do NOT use the Popup's generic 'close' event for this —
+    // We deliberately do NOT use the Popup's generic 'close' event for unpinning —
     // that event also fires on our own programmatic remove()/re-addTo() calls (e.g. while
     // the hover preview keeps refreshing), which would unpin the popup far too eagerly.
     // Binding directly to the close-button element only reacts to an actual user click.
-    let closeButtonBound = false;
-
+    //
+    // Mapbox's setHTML() rebuilds the popup's content wrapper — including the close
+    // button — from scratch on every call, so the listener has to be re-attached every
+    // time showSchoolPopup() runs; a one-time bind would stop working after the first
+    // popup render (the close button would still close the popup via Mapbox's own
+    // built-in handler, but our unpin logic would never fire again).
     function showSchoolPopup(feature, lngLat){
       const html = buildSchoolClickPopupHTML(feature);
       schoolPopup.setLngLat(lngLat).setHTML(html).addTo(map);
 
-      if (!closeButtonBound) {
-        const el = schoolPopup.getElement();
-        const btn = el && el.querySelector('.mapboxgl-popup-close-button');
-        if (btn) {
-          btn.addEventListener('click', unpinSchoolPopup);
-          closeButtonBound = true;
-        }
-      }
+      const el = schoolPopup.getElement();
+      const btn = el && el.querySelector('.mapboxgl-popup-close-button');
+      if (btn) btn.addEventListener('click', unpinSchoolPopup);
     }
 
     const yearSlider = document.getElementById('pie-year');
