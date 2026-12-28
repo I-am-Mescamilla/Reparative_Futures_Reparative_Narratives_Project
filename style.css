@@ -560,10 +560,32 @@ a:hover{
     border-right:none;
     border-bottom:1px solid var(--border);
     min-height: 220px;
+    /* Desktop's fixed 500px was oversized relative to a phone-width modal card,
+       forcing far more scrolling than the text content alone needs. */
+    max-height: 220px;
   }
   .modal-media img{
     border-top-right-radius:16px;
     border-bottom-left-radius:0;
+    max-height: 220px;
+  }
+
+  /* The desktop padding/font-size below were sized for a 1200px-wide modal;
+     unchanged on a phone-width card they left very little room for text and
+     made the content feel zoomed in, requiring panning to read it. */
+  .modal-body{
+    padding: 16px 18px 18px 18px;
+    font-size: 0.95rem;
+    gap: 8px;
+  }
+
+  .modal-body h2{
+    font-size: 1.15rem;
+  }
+
+  .modal-actions .btn{
+    font-size: 1rem;
+    padding: 0.6rem 1.1rem;
   }
 }
 
@@ -671,7 +693,81 @@ td, th{
 @media(max-width:1000px){
   .app{
     grid-template-columns:1fr;
-    grid-template-rows:56px 320px 1fr 1fr;
+    /* Map stays a fixed, pinned-at-top height. Narrative/Dashboard split the rest
+       via 1fr as before, but each gets a floor height (minmax) instead of a bare
+       1fr: if the screen is too short for both to fit comfortably, the grid (and
+       so the whole page) grows past 100vh and the browser's own scrollbar becomes
+       a "master scroller" — rather than forcing both into an illegibly small
+       sliver. Each row still scrolls internally via .panel-scroll/.dashboard-scroll
+       (overflow:auto) for its own content, independent of that outer page scroll. */
+    grid-template-rows:56px 320px minmax(220px,1fr) minmax(220px,1fr);
     grid-template-areas:"topbar" "map" "panel" "dashboard";
+  }
+
+  /* Mobile-only: the legend stack (School Types + GIS layer legends) is sized for
+     a wide desktop map; on a 320px-tall mobile map it was covering most of it.
+     Desktop keeps its existing size — these rules only apply under this breakpoint. */
+  .legend-stack{
+    max-width:150px;
+    max-height:45%;
+    gap:.4rem;
+    padding:.45rem .55rem;
+    font-size:.72rem;
+  }
+
+  .legend-stack .legend-support{
+    max-width:140px;
+  }
+
+  .legend-stack h4{
+    margin:0 0 .3rem;
+    font-size:.72rem;
+  }
+
+  .legend-stack .legend-swatch{
+    width:10px;
+    height:10px;
+  }
+}
+
+/* ===== Landscape phones: hybrid 2-column layout =====
+   Gated on short viewport height (not just width) so this only engages for
+   actual phones held sideways (~375-430px tall) and not a landscape tablet or
+   a resized desktop window. Placed after the portrait block above so its .app
+   and .legend-stack rules win when both media queries match (same selectors,
+   same specificity — later wins), which happens for any phone in landscape
+   since it's also <=1000px wide. */
+@media (orientation:landscape) and (max-height:500px){
+  .app{
+    grid-template-columns: 0.3fr 0.7fr;
+    grid-template-rows: 56px minmax(120px,1fr) minmax(120px,1fr);
+    grid-template-areas:
+      "topbar topbar"
+      "panel  map"
+      "dashboard map";
+  }
+
+  /* Map is short here too (phone height, minus the topbar), so the desktop-sized
+     legend would still dominate it — shrink it the same way as portrait. */
+  .legend-stack{
+    max-width:130px;
+    max-height:50%;
+    gap:.35rem;
+    padding:.4rem .5rem;
+    font-size:.68rem;
+  }
+
+  .legend-stack .legend-support{
+    max-width:120px;
+  }
+
+  .legend-stack h4{
+    margin:0 0 .25rem;
+    font-size:.68rem;
+  }
+
+  .legend-stack .legend-swatch{
+    width:9px;
+    height:9px;
   }
 }
